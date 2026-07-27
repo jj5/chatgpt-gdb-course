@@ -1,74 +1,57 @@
 # Learning GDB from First Principles
 
-A hands-on, 20-lesson course for learning GDB on Debian, with an emphasis on
-x86-64 Linux, C, assembly, processes, shared libraries, threads, and post-mortem
-debugging.
+A hands-on, book-style course for learning the GNU Debugger on x86-64 Debian Linux. The repository combines twenty chapters with runnable C and NASM examples, exercises, solution notes, shared debugger configuration, and a capstone investigation.
 
-## Quick start
+## Start here
 
-### With VS Code Dev Containers
+1. Read [`COURSE.md`](COURSE.md).
+2. Open the repository in the supplied VS Code Dev Container, or build the Docker Compose development environment.
+3. Run `make` and `make test`.
+4. Begin with [`lesson01-first-session`](lesson01-first-session/README.md).
 
-1. Open this directory in VS Code.
-2. Run **Dev Containers: Reopen in Container**.
-3. In the container terminal:
+## Development container
+
+```bash
+code .
+```
+
+Choose **Dev Containers: Reopen in Container**, then run:
 
 ```bash
 make
 make test
 ```
 
-### With Docker Compose
-
-```bash
-docker compose build
-docker compose run --rm dev
-make
-```
-
-### Directly on Debian
+Directly on Debian, install the dependencies with:
 
 ```bash
 sudo apt install build-essential gdb gdbserver nasm make binutils libc6-dbg
-make
 ```
 
-## Repository layout
+## Lesson layout
 
-- `lesson01-*` through `lesson20-*`: lesson notes, source, exercises, and builds.
-- `common/`: shared GDB configuration.
-- `scripts/`: helper scripts.
-- `capstone/`: final debugging project.
+Each numbered lesson contains:
 
-## Typical lesson workflow
+- `README.md` — full lesson text and walkthrough;
+- `EXERCISES.md` — practical work;
+- `SOLUTIONS.md` — solution notes;
+- source files and a Makefile.
+
+The [`GDB-CHEATSHEET.md`](GDB-CHEATSHEET.md) is a compact command reference. [`CONTRIBUTING.md`](CONTRIBUTING.md) defines the chapter format and authoring conventions.
+
+## Typical workflow
 
 ```bash
 cd lesson01-first-session
 make
-gdb ./build/hello
+gdb -q ./build/hello
 ```
 
 Inside GDB:
 
 ```gdb
 source ../common/course.gdb
-start
+starti
 ```
 
-Each lesson README contains objectives, commands, a walkthrough, and exercises.
-Solutions are intentionally brief so that the repository remains useful as a
-practice environment rather than merely an answer key.
-
-## Build modes
-
-Most C lessons provide:
-
-```bash
-make debug      # -O0 -g3, easiest to debug
-make optimized  # -O2 -g3, for realistic debugging
-make clean
-```
-
-## Safety note
-
-Several examples deliberately crash, corrupt memory, or contain races. Run them
-only in the supplied container or another disposable development environment.
+Several examples deliberately crash or contain races. Run them only in the supplied container or another disposable development environment.
